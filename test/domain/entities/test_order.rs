@@ -1,18 +1,5 @@
-// ============================================================================
-// Review & fix summary (great improvement over `test_client.rs`!):
-// ============================================================================
-// 1. Missing `Order` import: added `use crate::domain::entities::order::Order;`
-//    so Rust knows where `Order` comes from.
-// 2. Everything else in your syntax, types (`Utc::now()`, `bool`, `String`),
-//    `Order::new(...)`, and `assert_eq!` checks was already correct!
-// 3. Tip for later: in real tests you may want `due_date` in the future
-//    (e.g. `Utc::now() + chrono::Duration::days(7)`), and consider an enum for
-//    `status` (e.g. `Pending`, `Completed`) if an order has more than 2 states.
-// ============================================================================
-
 use chrono::Utc;
 
-// Import `Order` from the domain entities module.
 use crate::domain::entities::order::Order;
 
 #[test]
