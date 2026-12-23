@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DealTracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-badge">DT</div>
+          <div>
+            <h1>DealTracker</h1>
+            <p>Local SQLite CRM</p>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-btn active" data-tab="clients">Clients</button>
+          <button class="nav-btn" data-tab="orders">Orders</button>
+          <button class="nav-btn" data-tab="payments">Payments</button>
+          <button class="nav-btn" data-tab="activities">Activities</button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="db-pill">SQLite Local DB</span>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Clients</span>
+            <strong id="stat-clients">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Orders</span>
+            <strong id="stat-orders">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Order Volume</span>
+            <strong id="stat-order-total">$0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Collected</span>
+            <strong id="stat-payment-total">$0</strong>
+          </div>
+        </header>
+
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Clients Tab -->
+        <section id="tab-clients" class="tab-panel active">
+          <div class="panel-grid">
+            <form id="client-form" class="card form-card">
+              <h2>Add Client</h2>
+              <label>Name <input name="name" required placeholder="Bob Martin" /></label>
+              <label>Phone <input name="phone" required placeholder="0332455" /></label>
+              <label>Email <input name="email" type="email" required placeholder="bob@gmail.com" /></label>
+              <label>Company <input name="company" required placeholder="Donera" /></label>
+              <label class="checkbox-row">
+                <input name="status" type="checkbox" checked /> Active client
+              </label>
+              <button type="submit" class="btn-primary">Save Client</button>
+            </form>
+
+            <div class="card table-card">
+              <div class="card-header">
+                <h2>Clients</h2>
+                <button class="btn-ghost" data-refresh="all">Refresh</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Orders Tab -->
+        <section id="tab-orders" class="tab-panel">
+          <div class="panel-grid">
+            <form id="order-form" class="card form-card">
+              <h2>Add Order</h2>
+              <label>Client
+                <select name="client_id" id="order-client-select" required></select>
+              </label>
+              <label>Service <input name="service" required placeholder="SaaS Website" /></label>
+              <label>Description <input name="description" required placeholder="Landing page & API" /></label>
+              <label>Total Amount <input name="total_amount" type="number" min="1" required placeholder="1000" /></label>
+              <label class="checkbox-row">
+                <input name="status" type="checkbox" checked /> Active order
+              </label>
+              <button type="submit" class="btn-primary">Save Order</button>
+            </form>
+
+            <div class="card table-card">
+              <div class="card-header">
+                <h2>Orders</h2>
+                <button class="btn-ghost" data-refresh="all">Refresh</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Client ID</th>
+                    <th>Service</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payments Tab -->
+        <section id="tab-payments" class="tab-panel">
+          <div class="panel-grid">
+            <form id="payment-form" class="card form-card">
+              <h2>Record Payment</h2>
+              <label>Order
+                <select name="order_id" id="payment-order-select" required></select>
+              </label>
+              <label>Amount <input name="amount" type="number" min="1" required placeholder="1000" /></label>
+              <label>Method
+                <select name="payment_method" required>
+                  <option value="visa">Visa</option>
+                  <option value="bank_transfer">Bank Transfer</option>
+                  <option value="cash">Cash</option>
+                </select>
+              </label>
+              <label>Reference <input name="reference" required placeholder="REF-1001" /></label>
+              <button type="submit" class="btn-primary">Make Payment</button>
+            </form>
+
+            <div class="card table-card">
+              <div class="card-header">
+                <h2>Payments</h2>
+                <button class="btn-ghost" data-refresh="all">Refresh</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Order ID</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Reference</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="payments-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activities Tab -->
+        <section id="tab-activities" class="tab-panel">
+          <div class="panel-grid">
+            <form id="activity-form" class="card form-card">
+              <h2>Log Activity</h2>
+              <label>Client
+                <select name="client_id" id="activity-client-select" required></select>
+              </label>
+              <label>Type <input name="activity_type" required placeholder="Call / Meeting" /></label>
+              <label>Description <input name="description" required placeholder="Discussed deal scope" /></label>
+              <button type="submit" class="btn-primary">Save Activity</button>
+            </form>
+
+            <div class="card table-card">
+              <div class="card-header">
+                <h2>Activities</h2>
+                <button class="btn-ghost" data-refresh="all">Refresh</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Client ID</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="activities-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
